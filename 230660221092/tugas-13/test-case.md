@@ -1,0 +1,19 @@
+# Daftar Test Case Fungsional — LabKit Mobile
+
+- **Nama**: Cecilia Erisca
+- **NIM**: 230660221092
+- **Kelas**: SI-VIIB
+- **Aplikasi**: LabKit Mobile (Layanan Peminjaman Alat Laboratorium Komputer)
+
+---
+
+| ID | Skenario | Kondisi awal | Langkah | Expected result | Actual result | Status |
+|:---|:---------|:-------------|:--------|:----------------|:--------------|:------:|
+| **TC-01** | Pengajuan peminjaman valid (fitur berhasil)[cite: 25] | Aplikasi terbuka, daftar pengajuan masih kosong | 1. Isi nama `Cecilia Erisca`<br>2. Isi email `cecilia@student.unsap.ac.id`<br>3. Isi alat `Laptop Dell XPS 13`<br>4. Isi durasi `2`<br>5. Tekan **Simpan Pengajuan** | Data tersimpan satu kali, tampil pada `Daftar Pengajuan (1)`, formulir kembali kosong, dan muncul notifikasi berhasil. | Data `Laptop Dell XPS 13 (2 jam)` tampil pada daftar, jumlah menjadi 1, dan muncul SnackBar konfirmasi berhasil. | **Lulus** |
+| **TC-02** | Field wajib dikosongkan (input tidak valid)[cite: 25] | Formulir dalam keadaan kosong | Langsung menekan tombol **Simpan Pengajuan** tanpa mengisi satu pun kolom | Pengiriman dibatalkan dan setiap kolom menampilkan pesan validasi wajib diisi (`Nama pemohon wajib diisi`, `Email wajib diisi`, `Nama alat wajib diisi`, `Durasi peminjaman wajib diisi`). | Seluruh pesan error validasi tampil di bawah masing-masing kolom dan daftar tetap berjumlah 0. | **Lulus** |
+| **TC-03** | Format email tidak valid (input tidak valid)[cite: 25] | Formulir terbuka | 1. Isi nama valid<br>2. Isi email `cecilia.unsap` tanpa domain `@`<br>3. Isi alat dan durasi valid<br>4. Tekan **Simpan Pengajuan** | Request ditolak oleh validator dan muncul pesan `Format email tidak valid`. | Pesan `Format email tidak valid` muncul pada kolom email dan data tidak masuk ke daftar. | **Lulus** |
+| **TC-04** | Durasi peminjaman di luar batas 1–8 jam (input tidak valid)[cite: 25] | Formulir terbuka | 1. Isi nama, email, dan alat valid<br>2. Isi durasi dengan angka `12`<br>3. Tekan **Simpan Pengajuan** | Pengiriman ditolak dan tampil pesan `Durasi harus antara 1 hingga 8 jam`[cite: 25]. | Pesan `Durasi harus antara 1 hingga 8 jam` tampil pada kolom durasi dan data tidak tersimpan. | **Lulus** |
+| **TC-05** | Tampilan awal daftar pengajuan kosong (kondisi kosong)[cite: 25] | Aplikasi baru dijalankan dan belum ada transaksi | Membuka halaman utama aplikasi dan mengamati bagian daftar pengajuan | Menampilkan teks informasi `Belum ada pengajuan peminjaman alat.` tanpa error[cite: 25]. | Teks `Belum ada pengajuan peminjaman alat.` tampil rapi di tengah area daftar. | **Lulus** |
+| **TC-06** | Kegagalan penyimpanan / gangguan koneksi (kondisi error)[cite: 25] | Mode simulasi error penyimpanan aktif (`simulasiErrorSimpan: true`) | 1. Isi seluruh field formulir dengan data valid<br>2. Tekan **Simpan Pengajuan** | Menampilkan kartu error `Gagal menyimpan pengajuan ke server. Silakan periksa koneksi dan coba lagi.` dan data tidak masuk ke daftar[cite: 25]. | Kartu peringatan error tampil sesuai harapan dan jumlah daftar tetap 0. | **Lulus** |
+| **TC-07** | Penekanan tombol Simpan dua kali cepat (uji regresi BUG-01)[cite: 25] | Formulir terisi lengkap dengan data valid | Mengetuk tombol **Simpan Pengajuan** dua kali secara cepat dalam jeda 100 ms | Tombol langsung dinonaktifkan saat penyimpanan pertama berjalan (`Menyimpan...`) dan hanya satu data yang masuk ke daftar. | Hanya 1 item yang masuk ke `Daftar Pengajuan (1)` meskipun tombol diketuk dua kali cepat. | **Lulus** |
+| **TC-08** | Penghapusan item pengajuan dari daftar (fitur berhasil)[cite: 25] | Terdapat minimal 1 item pada daftar pengajuan | Menekan ikon hapus (`Icons.delete_outline`) pada baris item pengajuan | Item terpilih terhapus berdasarkan `id` unik dan jumlah daftar berkurang menjadi 0. | Item terhapus dari daftar dan tampilan kembali menampilkan teks daftar kosong. | **Lulus** |

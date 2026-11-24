@@ -1,0 +1,22 @@
+graph TD
+    A["MaterialApp"] --> B["Scaffold"]
+    B --> C["AppBar: 'Katalog Alat Laboratorium'"]
+    B --> D["body: Column"]
+    B --> E["floatingActionButton: FloatingActionButton.extended"]
+
+    D --> F["Padding (Header Ringkasan)"]
+    D --> G["Divider"]
+    D --> H["Expanded"]
+
+    F --> I["Row"]
+    I --> J["Column (Judul & Subjudul)"]
+    I --> K["Chip (Jumlah Alat)"]
+
+    H --> L["ListView.builder"]
+    L --> M["Card (Item Alat x4)"]
+    M --> N["Padding"]
+    N --> O["Row"]
+
+    O --> P["CircleAvatar (Ikon Status)"]
+    O --> Q["Expanded -> Column (Nama & Kategori)"]
+    O --> R["Container (Badge Status)"]
