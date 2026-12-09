@@ -1,0 +1,28 @@
+flowchart TD
+    A["main() -> runApp(KumoMentaiApp)"] --> B["MaterialApp<br>(title: 'Kumo Mentai')"]
+    B --> C["HalamanUtamaKumoMentai<br>(Scaffold)"]
+
+    C --> D["appBar: AppBar"]
+    D --> D1["Row"]
+    D1 --> D2["Icon (restaurant_menu)"]
+    D1 --> D3["Text ('Kumo Mentai')"]
+
+    C --> E["body: Padding (16.0)"]
+    E --> F["Column"]
+
+    F --> G["Stack (Banner Toko)"]
+    G --> G1["Container -> Column<br>(Judul & Subjudul Toko)"]
+    G --> G2["Positioned -> Container<br>(Badge 'Open PO')"]
+
+    F --> H["Row (Header Daftar)"]
+    H --> H1["Text ('Daftar Menu Hari Ini')"]
+    H --> H2["Text ('6 menu')"]
+
+    F --> I["Expanded -> ListView.builder<br>(6 Item Katalog)"]
+    I --> J["Card -> Padding -> Row"]
+    J --> J1["Container -> Icon<br>(ramen_dining)"]
+    J --> J2["Expanded -> Column<br>(Kategori, Nama, Varian, Harga)"]
+    J --> J3["Container -> Text<br>(Status Stok / Habis)"]
+
+    C --> K["floatingActionButton:<br>FloatingActionButton.extended"]
+    K --> K1["Icon + Text ('Pesan Sekarang')"]

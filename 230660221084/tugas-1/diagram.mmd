@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph CLIENT["📱 Aplikasi Mobile Kumo Mentai (Flutter)"]
+        UI["Lapisan UI & State<br>(Katalog Menu, Keranjang, Status Pesanan)"]
+        LOCAL[("Penyimpanan Lokal<br>(Cache Menu & Riwayat Pesanan)")]
+        UI <--> LOCAL
+    end
+
+    subgraph SERVER["🖥️ Backend SI Kumo Mentai (REST API)"]
+        API["REST API Endpoint<br>(Menu, Stok, Order, Pembayaran)"]
+        BL["Logika Bisnis Usaha Mikro<br>(Validasi Stok Harian & Antrean Dapur)"]
+        API <--> BL
+    end
+
+    DB[("🗄️ Database Kumo Mentai<br>(Master Menu, Pelanggan, Transaksi)")]
+
+    UI -->|"1. HTTP Request (JSON)<br>GET Menu / POST Pesanan"| API
+    BL -->|"2. Query & Simpan Transaksi"| DB
+    DB -->|"3. Data Menu, Stok & Status"| BL
+    API -->|"4. HTTP Response (JSON)<br>Katalog & Konfirmasi Status Order"| UI

@@ -1,0 +1,15 @@
+flowchart TD
+    S(["Mulai: Pelanggan membuka aplikasi Kumo Mentai"]) --> L1["L1. Halaman Utama: Menampilkan katalog menu dan sisa stok harian"]
+    L1 --> L2["L2. Pelanggan memilih salah satu item menu dimsum mentai"]
+    L2 --> L3["L3. Halaman Detail Menu: Memilih varian saus, level pedas, dan jumlah porsi"]
+    L3 --> K1{"K1. Apakah sisa stok<br>porsi mencukupi?"}
+    K1 -- "Tidak" --> L4["L4. Tampilkan pesan peringatan:<br>'Stok porsi tidak mencukupi'"]
+    L4 --> L3
+    K1 -- "Ya" --> L5["L5. Tambahkan item ke keranjang dan buka Halaman Keranjang & Checkout"]
+    L5 --> L6["L6. Pelanggan mengisi nama pemesan, metode ambil/antar, dan alamat"]
+    L6 --> K2{"K2. Apakah data form<br>checkout sudah valid?"}
+    K2 -- "Tidak" --> L7["L7. Tampilkan pesan kesalahan pada kolom yang kosong atau tidak valid"]
+    L7 --> L6
+    K2 -- "Ya" --> L8["L8. Kirim data pesanan dan perbarui pengurangan stok menu"]
+    L8 --> L9["L9. Halaman Riwayat Pesanan menampilkan status 'Menunggu Konfirmasi'"]
+    L9 --> T(["Tujuan tercapai: Pesanan tercatat dan siap diproses dapur"])

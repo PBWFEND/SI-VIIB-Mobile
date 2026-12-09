@@ -1,0 +1,20 @@
+name: kumo_mentai_fitur_perangkat
+description: Tugas 11 - Integrasi Fitur Perangkat Kamera dan Galeri (Kumo Mentai)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,19 @@
+name: kumo_mentai_final_app
+description: UAS Pertemuan 16 - Aplikasi Final Manajemen Pemesanan Dimsum Mentai (Kumo Mentai) v1.0.0
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
