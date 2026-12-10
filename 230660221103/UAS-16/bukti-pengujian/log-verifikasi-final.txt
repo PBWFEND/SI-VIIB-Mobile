@@ -1,0 +1,17 @@
+```text
+=== BUKTI VERIFIKASI AKHIR PROJECT UAS (v1.0.0) ===
+Nama   : Reina Anatasya Kusumah Putri
+NIM    : 230660221103
+Kelas  : SI-VIIB
+Target : Google Chrome & flutter_test (macOS)
+
+$ flutter pub get
+Resolving dependencies...
+Got dependencies!
+
+$ flutter analyze
+Analyzing final-app...
+No issues found! (ran in 1.6s)
+
+$ flutter test
+00:02 +2: All tests passed!
