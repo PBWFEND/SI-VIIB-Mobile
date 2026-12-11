@@ -1,7 +1,7 @@
 # Tugas 13 — Testing dan Debugging PustakaKu
 
 **Nama:** Syifa Nur Insani  
-**NIM:** [Isi NIM]  
+**NIM:** 230660221030  
 **Nama Aplikasi:** PustakaKu (Aplikasi Perpustakaan Kampus)
 
 ## 1. Deskripsi
