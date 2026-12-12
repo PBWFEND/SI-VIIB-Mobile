@@ -1,0 +1,15 @@
+flowchart TD
+    S(["Mulai: Pelanggan membuka aplikasi Generasi Coffee"]) --> L1["1. Halaman Utama: Melihat daftar katalog menu"]
+    L1 --> L2["2. Memilih salah satu item menu kopi"]
+    L2 --> D1{"3. Apakah stok menu tersedia?"}
+    D1 -- "Tidak" --> F1["4a. Tampilkan peringatan 'Stok Habis' & nonaktifkan tombol pesan"]
+    F1 --> L1
+    D1 -- "Ya" --> L3["4b. Halaman Detail Menu: Pilih varian (Hot/Ice), tingkat gula & jumlah"]
+    L3 --> L4["5. Menekan tombol 'Tambah ke Keranjang' & buka Halaman Checkout"]
+    L4 --> L5["6. Memilih metode pembayaran (QRIS / Tunai di Kasir)"]
+    L5 --> D2{"7. Apakah data pesanan & pembayaran valid?"}
+    D2 -- "Tidak" --> F2["8a. Tampilkan pesan kesalahan validasi pada kolom yang kosong"]
+    F2 --> L5
+    D2 -- "Ya" --> L6["8b. Sistem mengirim data pesanan ke antrean barista"]
+    L6 --> L7["9. Halaman Status Pesanan: Menampilkan nomor antrean & status 'Menunggu Konfirmasi'"]
+    L7 --> T(["Tujuan tercapai: Pesanan tercatat dan siap diracik barista"])

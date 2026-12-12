@@ -1,0 +1,20 @@
+name: generasi_coffee_final_app
+description: Generasi Coffee Mobile — Aplikasi Pengelolaan Antrean Pesanan & Bukti Pembayaran Kedai Kopi Mikro (Final Release v1.0.0).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  
