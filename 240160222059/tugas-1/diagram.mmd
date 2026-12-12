@@ -1,0 +1,5 @@
+flowchart LR
+    A["Aplikasi Mobile Flutter<br>(Pelanggan & Barista Generasi Coffee)"] -->|"1. HTTP Request (JSON)<br>Order Menu, Foto Bukti & Update Status"| B["Backend SI Generasi Coffee<br>(REST API)"]
+    B -->|"2. Query & Simpan Data<br>Menu, Pesanan & Stok Bahan"| C[("Database<br>Generasi Coffee")]
+    C -->|"3. Hasil Query Data"| B
+    B -->|"4. HTTP Response (JSON)<br>Katalog Menu, Antrean & Notifikasi"| A
