@@ -1,0 +1,18 @@
+=== BUKTI BUILD & PEMERIKSAAN TUGAS 14 (LABKIT MOBILE v1.0.0-rc.1) ===
+
+1. flutter pub get
+   Status: Selesai (semua dependency terunduh tanpa konflik).
+
+2. flutter analyze
+   Status: Selesai (No issues found!).
+
+3. flutter test
+   Status: Selesai (seluruh unit test validator dan widget test regresi lulus).
+
+4. flutter build web --release
+   Status: Selesai (berkas rilis web dihasilkan di build/web/).
+
+5. Pengujian Android SDK & Emulator (flutter doctor / flutter build apk --release)
+   Catatan: Sesuaikan baris ini dengan hasil aktual terminal Anda.
+   - Jika Android SDK & emulator siap: tulis status berhasil dan lokasi build/app/outputs/flutter-apk/app-release.apk.
+   - Jika Android SDK/emulator belum terpasang: tulis kendala aktual dari output `flutter doctor` tanpa mengklaim build APK berhasil.

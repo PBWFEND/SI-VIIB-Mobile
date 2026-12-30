@@ -1,0 +1,5 @@
+flowchart LR
+    A["📱 Aplikasi Mobile<br>(Flutter Lab App)"] -->|"HTTP Request<br>(JSON / POST Pinjam)"| B["🖥️ Backend SI<br>(REST API Lab)"]
+    B -->|"Query & Update Data"| C[("🗄️ Database<br>Laboratorium")]
+    C -->|"Data Hasil Query"| B
+    B -->|"HTTP Response<br>(JSON Status / Data)"| A
